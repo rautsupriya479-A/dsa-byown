@@ -1,36 +1,60 @@
-#include<iostream>
-#define max_size 10
+#include <iostream>
+#include <vector>
 using namespace std;
 
-void push (int n);
-void display();
-int top = -1, stack[max_size];
+class Stack
+{
+    vector<int> vec;
 
-int main(){
-    push(10);
-    push(20);
-    push(30);
-    push(40);
-    push(50);
-    push(60);
-    push(70);
-    push(80);
-    push(90);
-    push(100);
-    display();
-    push(1000);
-    return 0;
-}
-
-void push(int n){
-    if(top>=max_size-1)
-        cout<<"\noverflow";
-        top++;
-        stack[top] = n;
-    
-}
-void display(){
-    for(int i=0; i<=top;i++){
-        cout<<stack[i]<<" ";
+public:
+    void push(int val)
+    {
+        vec.push_back(val);
     }
+
+    void pop()
+    {
+        if (isEmpty())
+        {
+            cout << "Stack is empty.\n";
+            return;
+        }
+
+        vec.pop_back();
+    }
+
+    int top()
+    {
+        if (isEmpty())
+        {
+            cout << "Stack is empty.\n";
+            return -1;
+        }
+
+        int lastIdx = vec.size() - 1;
+        return vec[lastIdx];
+    }
+
+    bool isEmpty()
+    {
+        return vec.size() == 0;
+    }
+};
+
+int main()
+{
+
+    Stack s;
+
+    s.push(3);
+    s.push(2);
+    s.push(1);
+
+    while (!s.isEmpty())
+    {
+        cout << s.top() << " ";
+        s.pop();
+    }
+
+    return 0;
 }
